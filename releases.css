@@ -1,3 +1,78 @@
+/* ─── GRUPPEN (Incelcore-Releases / Band-Songs) ──────────── */
+.release-group{scroll-margin-top:calc(var(--hh) + 1.5rem)}
+
+.group-head{margin-bottom:var(--s-md)}
+
+.group-head h2{
+font-size:var(--s-3);
+line-height:1.1;
+margin-bottom:var(--s-sm)}
+
+.group-head h2 .tag{font-size:var(--s--1)}
+
+.group-head p{
+max-width:var(--measure);
+color:var(--muted);
+font-size:var(--s-1)}
+
+/* ─── TRACKLIST (Album) ──────────────────────────────────── */
+.tracklist{
+max-width:40rem;
+margin:0 0 var(--s-sm);
+padding:0;
+list-style:none;
+counter-reset:t;
+border-top:1px solid var(--line);
+font-size:var(--s--1)}
+
+.tracklist li{
+display:flex;
+justify-content:space-between;
+gap:var(--s-sm);
+padding:.35rem 0;
+border-bottom:1px solid var(--line);
+counter-increment:t}
+
+.tracklist li span:first-child::before{
+content:counter(t,decimal-leading-zero);
+color:var(--g);
+margin-right:.75rem}
+
+.tracklist small{color:var(--faint);font-size:inherit}
+.tracklist li span:last-child{color:var(--faint);font-variant-numeric:tabular-nums}
+
+/* ─── PLATZHALTER: Band-Songs 2027 ───────────────────────── */
+.band-songs{
+padding-top:var(--s-lg);
+padding-bottom:var(--section);
+border-top:1px solid var(--line)}
+
+.upcoming{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));
+gap:var(--s-md);
+margin:0 0 var(--s-md);
+padding:0;
+list-style:none}
+
+.upcoming-cover{
+display:grid;
+place-items:center;
+margin-bottom:var(--s-sm);
+border:1px dashed var(--g-line);
+background:var(--g-soft);
+color:var(--g);
+font-family:var(--display);
+font-size:var(--s-3)}
+
+.upcoming-card h3{
+font-size:var(--s-1);
+color:var(--muted)}
+
+.upcoming-note{
+max-width:var(--measure);
+color:var(--muted)}
+
 /* ─── FILTER ─────────────────────────────────────────────── */
 .filter{
 display:flex;
@@ -84,6 +159,9 @@ height:80px;
 border:0;
 border-radius:12px;
 background:var(--d2)}
+
+/* Album-Player braucht Platz für die Trackliste */
+.release iframe.is-album{height:352px}
 
 @media(max-width:560px){
 .release{

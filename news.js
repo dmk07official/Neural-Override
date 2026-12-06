@@ -5,15 +5,34 @@
   const posts     = [...document.querySelectorAll('.post')];
   const count     = document.getElementById('result-count');
   const noResults = document.getElementById('no-results');
+  const archive   = document.getElementById('archive');
+  // Zustand des Archivs vor Beginn einer Suche – wird beim Leeren der Suche wiederhergestellt
+  let archiveOpenBefore = archive ? archive.open : false;
+  let searching = false;
 
   function runSearch() {
     const q = input.value.trim().toLowerCase();
     let visible = 0;
+    let archiveHits = 0;
     posts.forEach(post => {
       const match = post.textContent.toLowerCase().includes(q);
       post.hidden = !match;
-      if (match) visible += 1;
+      if (match) {
+        visible += 1;
+        if (archive && archive.contains(post)) archiveHits += 1;
+      }
     });
+    if (archive) {
+      if (q && !searching) { archiveOpenBefore = archive.open; searching = true; }
+      if (q) {
+        archive.open = archiveHits > 0;
+        archive.hidden = archiveHits === 0;
+      } else {
+        archive.hidden = false;
+        if (searching) archive.open = archiveOpenBefore;
+        searching = false;
+      }
+    }
     if (noResults) noResults.hidden = visible > 0;
     if (count) {
       count.textContent = !q
@@ -29,6 +48,20 @@
     if (q) { input.value = q; }
     runSearch();
   }
+
+  // Direktlinks auf alte Posts (z. B. /news#post-unbanned) und den Archiv-Link im Intro: Archiv aufklappen
+  function openArchiveForHash() {
+    if (!archive || !location.hash) return;
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }   // kaputter Link wie #%E0
+    const target = document.getElementById(id);
+    if (target && archive.contains(target)) {
+      archive.open = true;
+      if (target !== archive) target.scrollIntoView();
+    }
+  }
+  openArchiveForHash();
+  window.addEventListener('hashchange', openArchiveForHash);
 
   // ── Slideshows ──────────────────────────────────────────────
   // data-slides = [{src, alt}, …]; srcset wird über ImageKit-Breiten gebaut

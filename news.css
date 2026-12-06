@@ -132,6 +132,49 @@ border-radius:2px;
 color:var(--l) !important;
 font-size:var(--s--1) !important}
 
+/* ─── ARCHIV 2025 ────────────────────────────────────────── */
+.archive{
+margin-top:var(--s-lg);
+border-top:1px solid var(--line);
+scroll-margin-top:calc(var(--hh) + 6rem)}
+
+.archive summary{
+display:grid;
+gap:.25rem;
+padding:var(--s-md) 0 var(--s-md) 2rem;
+position:relative;
+cursor:pointer;
+list-style:none}
+
+.archive summary::-webkit-details-marker{display:none}
+
+.archive summary::before{
+content:'+';
+position:absolute;
+left:0;
+top:var(--s-md);
+font-family:var(--display);
+font-size:var(--s-2);
+line-height:1.1;
+color:var(--g)}
+
+.archive[open] summary::before{content:'\2212'}
+
+.archive-title{
+font-family:var(--display);
+font-size:var(--s-2);
+line-height:1.2}
+
+.archive summary:hover .archive-title{color:var(--g)}
+
+.archive-hint{
+color:var(--faint);
+font-size:var(--s--1)}
+
+/* Archiv-Posts etwas zurückgenommen, damit die aktuellen News vorne stehen */
+.archive .post h2{font-size:var(--s-1)}
+.archive .post p{color:var(--muted)}
+
 .no-results{
 padding-block:var(--s-lg);
 color:var(--muted)}

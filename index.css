@@ -93,6 +93,9 @@ border-radius:12px;
 margin-block:var(--s-xs) var(--s-sm);
 background:var(--d2)}
 
+/* Album-Player braucht Platz für die Trackliste */
+.latest iframe.is-album{height:352px}
+
 @media(max-width:600px){
 .latest{grid-template-areas:"cover text" "play play"}
 .latest-text{align-self:center}}

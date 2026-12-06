@@ -21,6 +21,12 @@
     <image:image>
       <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/neuro-ceddo-back-on-back.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/neuro-ceddo-aiming-guitars.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/unlovable-album-cover.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://neural-override.com/members</loc>
@@ -56,6 +62,9 @@
     <loc>https://neural-override.com/releases</loc>
     <image:image>
       <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/ceddo-aura-farming.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/unlovable-album-cover.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/alina-cover.webp</image:loc>
@@ -116,6 +125,36 @@
     </image:image>
     <image:image>
       <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/neural-override-logo-band.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/neuro-ceddo-aiming-guitars.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/unlovable-album-cover.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/alina-cover.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/profile-ceddo.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/past-mistakes-cover.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/stolen-dance-cover.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/get-over-it.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/afterparty-cover.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/i-want-you-to-stay-cover.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/i-know-that-i-want-you-cover.webp</image:loc>
     </image:image>
   </url>
 </urlset>

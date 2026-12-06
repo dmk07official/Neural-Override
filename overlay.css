@@ -2,13 +2,13 @@
    NEURAL OVERRIDE – shared styles (alle Seiten)
    ════════════════════════════════════════════════════════════ */
 
-/* Tipp: TTF → WOFF2 konvertieren spart ~40 % Font-Gewicht.
-   Danach hier nur url() + format('woff2') tauschen. */
-@font-face{font-family:'Russo One';src:url('/fonts/RussoOne-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Space Mono';src:url('/fonts/SpaceMono-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Space Mono';src:url('/fonts/SpaceMono-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Space Mono';src:url('/fonts/SpaceMono-Italic.ttf') format('truetype');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:'Space Mono';src:url('/fonts/SpaceMono-BoldItalic.ttf') format('truetype');font-weight:700;font-style:italic;font-display:swap}
+/* Schriften als WOFF: verlustfrei zlib-komprimierte TTFs (gleiche Glyphen/Hinting), ~54 % kleiner.
+   Die Original-TTFs liegen weiter in /fonts. */
+@font-face{font-family:'Russo One';src:url('/fonts/RussoOne-Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Space Mono';src:url('/fonts/SpaceMono-Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Space Mono';src:url('/fonts/SpaceMono-Bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Space Mono';src:url('/fonts/SpaceMono-Italic.woff') format('woff');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Space Mono';src:url('/fonts/SpaceMono-BoldItalic.woff') format('woff');font-weight:700;font-style:italic;font-display:swap}
 
 /* Seitenwechsel: weicher Crossfade direkt vom Browser (ersetzt das alte #fade-Overlay) */
 @view-transition{navigation:auto}
