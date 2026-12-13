@@ -4,6 +4,9 @@
   <url>
     <loc>https://neural-override.com/</loc>
     <image:image>
+      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/neural-override-logo-band.webp?v=20261213</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/main-band-horizontal.webp</image:loc>
     </image:image>
     <image:image>
@@ -112,7 +115,7 @@
       <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/production-bass-beer-dark-purple.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/neural-override-logo-band.webp</image:loc>
+      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/neural-override-old-logo-band.webp?updatedAt=1797194245458</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/neuro-ceddo-aiming-guitars.webp</image:loc>
