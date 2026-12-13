@@ -41,27 +41,48 @@
     }
   }
 
+  function updateURL() {
+    const url = new URL(location.href);
+    const q = input.value.trim();
+    if (q) url.searchParams.set('q', q);
+    else url.searchParams.delete('q');
+    url.hash = '';
+    history.replaceState(history.state, '', url);
+  }
+
   if (input) {
-    input.addEventListener('input', runSearch);
-    // ?q=… aus der URL übernehmen (z. B. geteilte Such-Links)
-    const q = new URLSearchParams(location.search).get('q');
-    if (q) { input.value = q; }
+    input.addEventListener('input', () => {
+      runSearch();
+      updateURL();
+    });
+    input.value = new URLSearchParams(location.search).get('q') || '';
     runSearch();
   }
 
-  // Direktlinks auf alte Posts (z. B. /news#post-unbanned) und den Archiv-Link im Intro: Archiv aufklappen
-  function openArchiveForHash() {
-    if (!archive || !location.hash) return;
+  // Ein expliziter Sprung zum Archiv oder einem ausgeblendeten Post hat Vorrang.
+  function followHash() {
+    if (!location.hash) return;
     let id;
-    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }   // kaputter Link wie #%E0
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
     const target = document.getElementById(id);
-    if (target && archive.contains(target)) {
-      archive.open = true;
-      if (target !== archive) target.scrollIntoView();
+    if (!target || (target !== archive && !target.matches('.post'))) return;
+    if (input && searching && (target === archive || target.hidden)) {
+      input.value = '';
+      runSearch();
+      const url = new URL(location.href);
+      url.searchParams.delete('q');
+      history.replaceState(history.state, '', url);
     }
+    if (archive?.contains(target)) archive.open = true;
+    target.scrollIntoView();
   }
-  openArchiveForHash();
-  window.addEventListener('hashchange', openArchiveForHash);
+  followHash();
+  window.addEventListener('hashchange', followHash);
+  window.addEventListener('popstate', () => {
+    if (!input) return;
+    input.value = new URLSearchParams(location.search).get('q') || '';
+    runSearch();
+  });
 
   // ── Slideshows ──────────────────────────────────────────────
   // data-slides = [{src, alt}, …]; srcset wird über ImageKit-Breiten gebaut
@@ -73,20 +94,29 @@
     const img     = box.querySelector('img');
     const current = box.querySelector('.current');
     let index = 0;
+    let displayed = 0;
+    let request = 0;
 
     function show(i) {
       index = (i + slides.length) % slides.length;
       const slide = slides[index];
+      const token = ++request;
       img.classList.add('swapping');
       const next = new Image();
-      const apply = () => {
+      next.onload = () => {
+        if (token !== request) return;
+        displayed = index;
         img.srcset = widths.map(w => `${withWidth(slide.src, w)} ${w}w`).join(', ');
         img.src = withWidth(slide.src, widths[widths.length - 1]);
         img.alt = slide.alt;
         if (current) current.textContent = index + 1;
         img.classList.remove('swapping');
       };
-      next.onload = next.onerror = apply;
+      next.onerror = () => {
+        if (token !== request) return;
+        index = displayed;
+        img.classList.remove('swapping');
+      };
       next.sizes = img.sizes;
       next.srcset = widths.map(w => `${withWidth(slide.src, w)} ${w}w`).join(', ');
       next.src = withWidth(slide.src, widths[widths.length - 1]);
@@ -109,7 +139,7 @@
     box.addEventListener('touchend', (e) => {
       const dx = e.changedTouches[0].screenX - startX;
       const dy = Math.abs(e.changedTouches[0].screenY - startY);
-      if (Math.abs(dx) > 40 && dy < 80) show(index + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 40 && dy < Math.abs(dx)) show(index + (dx < 0 ? 1 : -1));
     }, { passive: true });
   });
 })();

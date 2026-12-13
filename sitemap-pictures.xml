@@ -10,19 +10,13 @@
       <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/band-vertical.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://neural-override.com/images/production-flstudio-dark-purple.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/band-picture.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/neuro-ceddo-guitar-crossing.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/ceddo-aura-farming-outside.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/neuro-ceddo-back-on-back.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/neuro-ceddo-aiming-guitars.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/unlovable-album-cover.webp</image:loc>
@@ -30,9 +24,6 @@
   </url>
   <url>
     <loc>https://neural-override.com/members</loc>
-    <image:image>
-      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/band-tucked-vertical.webp?tr=rt-270</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/profile-neuro.webp</image:loc>
     </image:image>
@@ -60,9 +51,6 @@
   </url>
   <url>
     <loc>https://neural-override.com/releases</loc>
-    <image:image>
-      <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/ceddo-aura-farming.webp</image:loc>
-    </image:image>
     <image:image>
       <image:loc>https://ik.imagekit.io/ggcm4pyrd/images/unlovable-album-cover.webp</image:loc>
     </image:image>

@@ -1,19 +1,19 @@
-/* ─── GRUPPEN (Incelcore-Releases / Band-Songs) ──────────── */
-.release-group{scroll-margin-top:calc(var(--hh) + 1.5rem)}
+/* ─── GRUPPEN (Diskografie) ──────────── */
+.release-group{scroll-margin-top:.5rem}
 
 .group-head{margin-bottom:var(--s-md)}
 
 .group-head h2{
-font-size:var(--s-3);
+font-size:var(--s-2);
 line-height:1.1;
 margin-bottom:var(--s-sm)}
 
-.group-head h2 .tag{font-size:var(--s--1)}
+
 
 .group-head p{
 max-width:var(--measure);
 color:var(--muted);
-font-size:var(--s-1)}
+font-size:var(--s-0)}
 
 /* ─── TRACKLIST (Album) ──────────────────────────────────── */
 .tracklist{
@@ -41,37 +41,17 @@ margin-right:.75rem}
 .tracklist small{color:var(--faint);font-size:inherit}
 .tracklist li span:last-child{color:var(--faint);font-variant-numeric:tabular-nums}
 
-/* ─── PLATZHALTER: Band-Songs 2027 ───────────────────────── */
 .band-songs{
-padding-top:var(--s-lg);
-padding-bottom:var(--section);
-border-top:1px solid var(--line)}
+padding:1.5rem 0;
+margin-bottom:clamp(2rem,4vw,4rem);
+border-block:1px solid var(--line)}
+.band-songs h2{font-size:var(--s-1);margin-bottom:.5rem}
+.band-songs p{color:var(--muted);max-width:68ch}
 
-.upcoming{
-display:grid;
-grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));
-gap:var(--s-md);
-margin:0 0 var(--s-md);
-padding:0;
-list-style:none}
-
-.upcoming-cover{
-display:grid;
-place-items:center;
-margin-bottom:var(--s-sm);
-border:1px dashed var(--g-line);
-background:var(--g-soft);
-color:var(--g);
-font-family:var(--display);
-font-size:var(--s-3)}
-
-.upcoming-card h3{
-font-size:var(--s-1);
-color:var(--muted)}
-
-.upcoming-note{
-max-width:var(--measure);
-color:var(--muted)}
+@media(max-width:600px){
+.filter .btn{padding-inline:.65rem;font-size:.84rem;letter-spacing:0}
+.release h2{overflow-wrap:anywhere}
+.tracklist li{gap:.5rem}}
 
 /* ─── FILTER ─────────────────────────────────────────────── */
 .filter{
@@ -79,7 +59,7 @@ display:flex;
 flex-wrap:wrap;
 gap:var(--s-xs);
 padding-bottom:var(--s-md);
-margin-bottom:var(--s-lg);
+margin-bottom:var(--s-md);
 border-bottom:1px solid var(--line)}
 
 .filter .btn[aria-pressed="true"]{
@@ -101,7 +81,7 @@ grid-template-rows:auto 1fr;
 gap:var(--s-sm) clamp(1.25rem,4vw,2.5rem);
 padding-bottom:clamp(2rem,5vw,3.5rem);
 border-bottom:1px solid var(--line);
-scroll-margin-top:calc(var(--hh) + 1.5rem)}
+scroll-margin-top:.5rem}
 
 .release:last-child{border-bottom:0}
 
@@ -135,7 +115,7 @@ font-size:var(--s--1);
 letter-spacing:.04em;
 vertical-align:middle}
 
-.tag.new{background:var(--g);border-color:var(--g);color:var(--d);font-weight:700}
+
 
 .release-body p{
 max-width:var(--measure);
@@ -151,22 +131,9 @@ font-size:var(--s--1)}
 
 .release-body .btn img{width:1rem;height:1rem}
 
-.release iframe{
-display:block;
-width:100%;
-max-width:40rem;
-height:80px;
-border:0;
-border-radius:12px;
-background:var(--d2)}
-
-/* Album-Player braucht Platz für die Trackliste */
-.release iframe.is-album{height:352px}
-
 @media(max-width:560px){
 .release{
 grid-template-columns:5.5rem minmax(0,1fr);
 grid-template-areas:"cover head" "body body";
 align-items:center}}
 
-.no-match{color:var(--muted);padding-bottom:var(--section)}

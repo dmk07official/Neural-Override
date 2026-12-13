@@ -5,12 +5,6 @@ grid-template-columns:repeat(3,minmax(0,1fr));
 gap:clamp(1.5rem,4vw,3rem);
 padding-bottom:var(--section)}
 
-@media(max-width:860px){
-.members{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-@media(max-width:540px){
-.members{grid-template-columns:1fr}}
-
 .member h2{
 font-size:var(--s-2);
 color:var(--g);
@@ -28,10 +22,13 @@ color:var(--faint);
 font-size:var(--s--1);
 line-height:2}
 
-.member dd{color:rgb(240 240 240/.9)}
+.member dd{color:rgb(240 240 240/.9);overflow-wrap:anywhere}
+@media(min-width:681px) and (max-width:920px){
+.member dl{display:block}
+.member dd+dt{margin-top:.6rem}}
+@media(max-width:680px){
+.members{grid-template-columns:1fr;gap:3rem}}
 
-.cursor{animation:blink .8s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
 
 /* ─── CANDIDS: POLAROID-WAND ─────────────────────────────── */
 .candids{
@@ -42,13 +39,9 @@ border-top:1px solid var(--line)}
 .stats h2{
 font-size:var(--s-3);
 color:var(--g);
-margin-bottom:var(--s-xs)}
+margin-bottom:2rem}
 
-.candids h2+p,
-.stats h2+p{
-color:var(--muted);
-max-width:var(--measure);
-margin-bottom:var(--s-lg)}
+
 
 .photo-wall{
 display:grid;
@@ -156,6 +149,7 @@ cursor:pointer}
 padding-block:var(--section);
 border-top:1px solid var(--line)}
 
+
 .stats table{
 width:100%;
 border-collapse:collapse;
@@ -173,6 +167,11 @@ border-bottom:1px solid var(--line);
 vertical-align:bottom}
 
 .stats thead th:first-child{width:7rem}
+@media(max-width:460px){
+.stats thead th:first-child{width:30%}
+.stats th,.stats td{font-size:.76rem;padding-right:.3rem}
+.stats thead th{font-size:.72rem}
+.stats th{overflow-wrap:anywhere}}
 
 @media(min-width:700px){
 .stats thead th:first-child{width:13rem}}
@@ -224,3 +223,12 @@ animation-timeline:auto}
 6%,53%{opacity:.15}
 27%{opacity:.2}
 80%{opacity:.3}}
+.press{border-top:1px solid var(--line);padding-block:var(--section)}
+.press h2{font-size:var(--s-3);color:var(--g);margin-bottom:1.25rem}
+.press p,.press ul{max-width:68ch;overflow-wrap:anywhere}
+.press ul{list-style:none;margin-block:2rem}
+.press li{
+display:flex;align-items:baseline;justify-content:space-between;
+flex-wrap:wrap;gap:.3rem 1rem;padding-block:.85rem;
+border-bottom:1px solid var(--line)}
+.press span{font-size:var(--s--1);color:var(--muted)}
