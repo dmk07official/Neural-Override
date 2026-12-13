@@ -86,7 +86,7 @@
 
   // ── Slideshows ──────────────────────────────────────────────
   // data-slides = [{src, alt}, …]; srcset wird über ImageKit-Breiten gebaut
-  const withWidth = (src, w) => src + (src.includes('?') ? '&' : '?') + 'tr=w-' + w;
+  const withWidth = (src, w) => src + (src.includes('?') ? '&' : '?') + 'tr=w-' + w + ',q-90';
 
   document.querySelectorAll('.slideshow[data-slides]').forEach(box => {
     const slides  = JSON.parse(box.dataset.slides);
